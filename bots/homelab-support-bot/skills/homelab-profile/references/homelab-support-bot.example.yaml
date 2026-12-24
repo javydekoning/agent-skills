@@ -1,0 +1,13 @@
+# Example of ~/.config/ai-skills/homelab-support-bot.yaml, the owner's personal
+# homelab settings. All values here are made up. No tokens or passwords.
+# Write each value on its own line, unindented: the skill scripts read
+# kube_context with sed.
+
+# Local checkout of the GitOps repo that ArgoCD applies.
+repo_path: ~/github/homelab
+
+# kubectl context of the homelab cluster.
+kube_context: default
+
+# Owner's IANA timezone.
+timezone: Europe/Amsterdam

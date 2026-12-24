@@ -1,0 +1,39 @@
+---
+name: Kiro power
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # renovate: datasource=custom.kiro-cli depName=kiro-cli
+  KIRO_CLI_VERSION: 3.14.0
+  # renovate: datasource=pypi depName=check-jsonschema
+  CHECK_JSONSCHEMA_VERSION: 0.40.0
+
+jobs:
+  install:
+    name: Install as Kiro power
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate the manifests against their schemas
+        run: |
+          for file in plugin.json mcp.json; do
+            pipx run "check-jsonschema==$CHECK_JSONSCHEMA_VERSION" \
+              --schemafile "$(jq -r '."$schema"' "$file")" "$file"
+          done
+
+      - name: Install Kiro CLI
+        run: |
+          curl -fsSL https://cli.kiro.dev/install | bash -s -- --force --version "$KIRO_CLI_VERSION"
+          echo "$HOME/.local/bin" >>"$GITHUB_PATH"
+
+      - name: Clone and install the power
+        run: scripts/test-kiro-power.sh

@@ -1,0 +1,3 @@
+# SC2016 (expressions don't expand in single quotes): the scripts use single
+# quotes on purpose for literal backticks, `$` and yq/jq expressions.
+disable=SC2016

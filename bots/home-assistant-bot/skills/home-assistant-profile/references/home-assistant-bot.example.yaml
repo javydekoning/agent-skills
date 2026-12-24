@@ -1,0 +1,5 @@
+# Example of ~/.config/ai-skills/home-assistant-bot.yaml, the owner's personal
+# Home Assistant settings. The value here is made up.
+
+# Home Assistant MCP webhook URL. The URL itself is the secret.
+mcp_url: https://hass.example.com/api/webhook/mcp_<your-webhook-id>

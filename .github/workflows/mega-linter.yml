@@ -1,0 +1,74 @@
+---
+# MegaLinter GitHub Action configuration file
+# More info at https://oxsecurity.github.io/megalinter
+name: MegaLinter
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+env:
+  MEGALINTER_CONFIG: .megalinter/.mega-linter.yml
+  APPLY_FIXES: all
+  APPLY_FIXES_EVENT: pull_request
+  APPLY_FIXES_MODE: commit
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  security-events: write
+
+jobs:
+  build:
+    name: MegaLinter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: MegaLinter
+        id: ml
+        uses: oxsecurity/megalinter/flavors/documentation@v10
+        env:
+          # All available variables are described in documentation
+          # https://megalinter.io/latest/configuration/
+          VALIDATE_ALL_CODEBASE: true
+          MEGALINTER_CONFIG: ${{ env.MEGALINTER_CONFIG }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Archive production artifacts
+        if: ${{ success() || failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: MegaLinter reports
+          path: |
+            megalinter-reports
+            mega-linter.log
+
+      # Push the fixes as a commit (only on PRs from this repository, not from forks)
+      - name: Prepare commit
+        if: >-
+          steps.ml.outputs.has_updated_sources == 1 && env.APPLY_FIXES_EVENT == github.event_name &&
+          env.APPLY_FIXES_MODE == 'commit' && github.event.pull_request.head.repo.full_name == github.repository
+        run: sudo chown -Rc $UID .git/
+      - name: Commit and push applied linter fixes
+        if: >-
+          steps.ml.outputs.has_updated_sources == 1 && env.APPLY_FIXES_EVENT == github.event_name &&
+          env.APPLY_FIXES_MODE == 'commit' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          branch: ${{ github.event.pull_request.head.ref || github.head_ref || github.ref }}
+          commit_message: "[MegaLinter] Apply linters fixes"
+
+      - name: Upload MegaLinter scan results to GitHub Security tab
+        if: ${{ success() || failure() }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: "megalinter-reports/megalinter-report.sarif"

@@ -1,0 +1,16 @@
+name: VirtualAssistant
+slug: virtualassistant
+agent: claude
+model: us.anthropic.claude-sonnet-5-6 # `orca agent models --agent claude` lists valid ids
+purpose: "Manage the owner's to-dos and projects in Things 3."
+
+# MCP servers the bot gets of its own, by name from mcp/servers.yaml.
+tools:
+  - things
+
+# Shared skills from skills/.
+skills:
+  - things-review
+  - workstream-things-check
+  - things-profile
+  - things-profile-setup

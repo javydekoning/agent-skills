@@ -1,0 +1,22 @@
+# Orca's display name for the bot, passed to `orca bot ... --bot <name>`.
+name: HomelabSupportBot
+
+# Folder name under ~/.orca/bots/. sync.sh writes to ~/.orca/bots/<slug>/.
+slug: homelabsupportbot
+
+# Applied with `orca bot set` on every `sync.sh --apply`.
+agent: claude
+model: us.anthropic.claude-sonnet-5-6 # `orca agent models --agent claude` lists valid ids
+# effort: <level>
+
+# One line on what the bot is for. Keep it the same as the first paragraph
+# of SOUL.md, because that paragraph is what `orca bot list` shows.
+purpose: "Operate the user's homelab Kubernetes cluster: root-cause alerts, search logs and metrics, and fix things through GitOps in the homelab repo."
+
+# MCP servers the bot gets of its own, by name from mcp/servers.yaml. None:
+# everything goes through kubectl, gh and git on this Mac.
+tools: []
+
+# Shared skills from skills/. Skills in this bot's own skills/ folder are
+# always synced and don't need to be listed here.
+skills: []

@@ -1,0 +1,15 @@
+# Example of ~/.config/ai-skills/grocery-shopping-bot.yaml, the owner's personal
+# shopping settings. All values here are made up.
+
+# Reminders list that holds the shopping list.
+list: Shopping
+
+# Language items are written in.
+language: English
+
+# How items are written, with a few examples.
+item_format: quantity last
+item_examples:
+  - Milk (2 bottles)
+  - Flour (500gr)
+  - Apple's (6)

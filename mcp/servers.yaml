@@ -1,0 +1,41 @@
+# MCP server catalog. A bot gets a server by listing its name under `tools:`
+# in its bot.yaml. scripts/sync.sh then adds it with
+# `orca bot tools add <url|command> --name <name> --bot <bot>`.
+#
+# Fields per server:
+#   url:          URL of a remote MCP server. Set exactly one of url, url_config or command.
+#   url_config:   Instead of url, when the URL itself is secret: <file>.<key>,
+#                 read by sync.sh from ~/.config/ai-skills/<file>.yaml.
+#   command:      Command that starts a local MCP server, as one string.
+#   auth:         none | browser | env
+#                   none:    nothing to sign in to.
+#                   browser: after sync adds it, run
+#                            `orca bot tools connect <name> --bot <bot>` once, by hand.
+#                   env:     the server reads secrets from the env vars listed in `env`.
+#   env:          Names of env vars the server needs (auth: env). NAMES ONLY.
+#                 Never put a secret value anywhere in this repo.
+#   description:  Optional. What the server is for.
+#
+# Example (not live):
+#
+# servers:
+#   notion:
+#     command: "npx -y @notionhq/notion-mcp-server"
+#     auth: env
+#     env: [NOTION_TOKEN]
+#     description: Read and edit Notion pages.
+
+servers:
+  things:
+    command: "/Applications/Things3.app/Contents/MacOS/thingscli mcp"
+    auth: none
+    description: Official Things 3 MCP server, ships with the app. Reads and changes to-dos, projects, areas and tags.
+  home-assistant:
+    url_config: home-assistant-bot.mcp_url # secret, LAN only
+    auth: none
+    description: Home Assistant MCP server (webhook URL).
+  # Orca bots can't add this one. Add it to Claude Code by hand (bots/ynab-budgetting-bot/README.md).
+  ynab:
+    url: https://api.ynab.com/mcp
+    auth: browser # OAuth; personal access tokens are rejected
+    description: Official YNAB MCP server. Choose read and write when authorizing.

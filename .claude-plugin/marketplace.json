@@ -1,0 +1,16 @@
+{
+  "name": "javydekoning",
+  "description": "My personal Agent Skills for use in Claude Code, Kiro and Orca.",
+  "owner": {
+    "name": "Javy de Koning"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "My personal Agent Skills for use in Claude Code, Kiro and Orca.",
+      "dependencies": ["obsidian@obsidian-skills"]
+    }
+  ],
+  "allowCrossMarketplaceDependenciesOn": ["obsidian-skills"]
+}

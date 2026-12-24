@@ -1,0 +1,19 @@
+# Example of ~/.config/ai-skills/ynab-budget-bot.yaml, the owner's personal YNAB
+# settings. All values here are made up. Names must match YNAB exactly.
+# No balances, account numbers or tokens.
+
+# Plan (budget) to use unless the owner names another.
+plan: My Plan
+
+# Account for card purchases logged without naming one.
+default_credit_card_account: AMEX
+
+# What the owner calls an account -> its name in YNAB.
+account_nicknames:
+  joint: Joint Checking
+
+# Rules the owner has stated. They win over payee history.
+category_rules:
+  - payee_contains: Example Market
+    category: Groceries
+    note: weekly shop # optional

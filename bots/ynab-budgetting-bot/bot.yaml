@@ -1,0 +1,13 @@
+# Your plan and account names go in ~/.config/ai-skills/ynab-budget-bot.yaml (see README.md).
+
+name: YnabBudgettingBot
+slug: ynabbudgettingbot
+agent: claude
+model: us.anthropic.claude-sonnet-5-6 # `orca agent models --agent claude` lists valid ids
+purpose: "Help with my YNAB budget: log and categorize transactions and report how the plan is doing."
+
+# Orca can't add the ynab server to a bot. Add it to Claude Code by hand instead:
+# see skills/ynab-profile/SKILL.md.
+tools: []
+
+skills: []

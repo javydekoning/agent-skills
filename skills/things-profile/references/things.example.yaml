@@ -1,0 +1,21 @@
+# Example of ~/.config/ai-skills/things.yaml, the owner's personal
+# settings. All values here are made up.
+
+# Owner's IANA timezone.
+timezone: Europe/London
+
+# Used by things-review.
+things_review:
+  # Areas whose projects aren't reviewed. Use [] to review everything.
+  exclude_areas:
+    - Example Area
+
+# Used by workstream-things-check. All paths are relative to the Obsidian vault.
+workstreams:
+  folders:
+    - work/<Account>/workstreams/
+    - initiatives/
+  tag: NoteType/Project
+  schema: meta/Project Note Schema.md
+  base: bases/Projects.base
+  view: Table

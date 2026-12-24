@@ -1,0 +1,12 @@
+name: HomeAssistantBot
+slug: homeassistantbot
+agent: claude
+model: us.anthropic.claude-sonnet-5-6 # `orca agent models --agent claude` lists valid ids
+purpose: "Manage the user's Home Assistant smart home: check device states, control devices and maintain automations and dashboards."
+
+# MCP servers the bot gets of its own, by name from mcp/servers.yaml.
+# Its URL is secret: mcp_url in ~/.config/ai-skills/home-assistant-bot.yaml.
+tools:
+  - home-assistant
+
+skills: []

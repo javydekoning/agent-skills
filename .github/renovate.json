@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "customManagers:githubActionsVersions"],
+  "customDatasources": {
+    "kiro-cli": {
+      "defaultRegistryUrlTemplate": "https://prod.download.cli.kiro.dev/stable/latest/manifest.json",
+      "transformTemplates": ["{\"releases\":[{\"version\": version}]}"]
+    }
+  },
+  "customManagers": [
+    {
+      "description": "Agent Plugins schema version in plugin.json and mcp.json. The root plugin.json and .mcp.json are symlinks, so they aren't listed.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.claude-plugin/plugin\\.json$/",
+        "/^mcp\\.json$/"
+      ],
+      "matchStrings": [
+        "agent-plugins\\.org/schemas/(?<currentValue>\\d+\\.\\d+\\.\\d+)/"
+      ],
+      "depNameTemplate": "agentplugins/agent-plugins-spec",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"]
+}
