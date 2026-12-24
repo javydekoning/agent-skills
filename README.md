@@ -1,5 +1,14 @@
 # agent-skills
 
+<div align="center">
+
+[![MegaLinter](https://img.shields.io/github/actions/workflow/status/javydekoning/agent-skills/.github/workflows/mega-linter.yml?branch=main&style=flat&logo=GitHub&logoColor=white&label=Linter)](https://github.com/javydekoning/agent-skills/actions/workflows/mega-linter.yml?query=branch%3Amain)
+[![Repo lint](https://img.shields.io/github/actions/workflow/status/javydekoning/agent-skills/.github/workflows/lint.yml?branch=main&style=flat&logo=GitHub&logoColor=white&label=Repo%20lint)](https://github.com/javydekoning/agent-skills/actions/workflows/lint.yml?query=branch%3Amain)
+[![Claude plugin](https://img.shields.io/github/actions/workflow/status/javydekoning/agent-skills/.github/workflows/claude-plugin.yml?branch=main&style=flat&logo=GitHub&logoColor=white&label=Claude%20plugin)](https://github.com/javydekoning/agent-skills/actions/workflows/claude-plugin.yml?query=branch%3Amain)
+[![Kiro power](https://img.shields.io/github/actions/workflow/status/javydekoning/agent-skills/.github/workflows/kiro-power.yml?branch=main&style=flat&logo=GitHub&logoColor=white&label=Kiro%20power)](https://github.com/javydekoning/agent-skills/actions/workflows/kiro-power.yml?query=branch%3Amain)
+
+</div>
+
 My personal [Agent Skills](https://agentskills.io) and [Orca](bots/README.md) bots.
 
 | What                                                             | Where                     |
