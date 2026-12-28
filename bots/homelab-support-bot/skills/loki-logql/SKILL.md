@@ -17,16 +17,16 @@ prints a compact table.
 
 ## Commands
 
-| Command | What it prints |
-| --- | --- |
-| `logql.sh logs '<logql>'` | Log lines, newest first: `time  ns/pod/container  level  line` |
-| `logql.sh count '<metric logql>'` | Instant metric query, biggest first: `value  {labels}` |
-| `logql.sh series '<metric logql>' --step 5m` | Metric over time: `time  value  {labels}` |
-| `logql.sh labels [name] [selector]` | Label names, or one label's values |
-| `logql.sh streams '<selector>'` | Label sets of matching streams (find old pod names) |
-| `logql.sh volume '<selector>' [--by app]` | Bytes ingested, biggest first |
-| `logql.sh rules` | Loki ruler rules (log alerts), their state, and pending or firing ones |
-| `logql.sh raw '<path?params>'` | Any Loki API path, raw JSON |
+| Command                                      | What it prints                                                         |
+|----------------------------------------------|------------------------------------------------------------------------|
+| `logql.sh logs '<logql>'`                    | Log lines, newest first: `time  ns/pod/container  level  line`         |
+| `logql.sh count '<metric logql>'`            | Instant metric query, biggest first: `value  {labels}`                 |
+| `logql.sh series '<metric logql>' --step 5m` | Metric over time: `time  value  {labels}`                              |
+| `logql.sh labels [name] [selector]`          | Label names, or one label's values                                     |
+| `logql.sh streams '<selector>'`              | Label sets of matching streams (find old pod names)                    |
+| `logql.sh volume '<selector>' [--by app]`    | Bytes ingested, biggest first                                          |
+| `logql.sh rules`                             | Loki ruler rules (log alerts), their state, and pending or firing ones |
+| `logql.sh raw '<path?params>'`               | Any Loki API path, raw JSON                                            |
 
 Options: `--since 1h` (default) or `--start/--end` (RFC3339), `--limit 100` (log
 lines), `--forward` (oldest first), `--cut 400` (line length, `0` = full), `--json`

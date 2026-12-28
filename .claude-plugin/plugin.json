@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "agent-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "My personal Agent Skills for use in Claude Code, Kiro and Orca.",
   "author": {
     "name": "Javy de Koning"

@@ -24,6 +24,7 @@ My personal [Agent Skills](https://agentskills.io) and [Orca](bots/README.md) bo
 | [`workstream-things-check`](skills/workstream-things-check/SKILL.md) | Flags Obsidian workstream notes without an open Things project |
 | [`things-profile`](skills/things-profile/SKILL.md)                   | Reads your personal settings for the two skills above          |
 | [`things-profile-setup`](skills/things-profile-setup/SKILL.md)       | Creates those settings                                         |
+| [`tweakers-sell-item`](skills/tweakers-sell-item/SKILL.md)           | Places a Tweakers Vraag & Aanbod ad for an item you sell       |
 
 Personal settings stay out of git, in `~/.config/ai-skills/things.yaml`. The skills
 offer to create it, or copy the
