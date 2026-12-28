@@ -58,6 +58,15 @@ git clone https://github.com/javydekoning/agent-skills
 kiro-cli powers install agent-skills
 ```
 
+## Single skill with npx
+
+The [`skills`](https://github.com/vercel-labs/skills) CLI installs one skill into
+Claude Code or another agent, without the rest of the plugin:
+
+```sh
+npx skills add javydekoning/agent-skills --skill "tweakers-sell-item"
+```
+
 ## CI
 
 - `lint.yml` runs `scripts/lint.sh`.
