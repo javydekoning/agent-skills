@@ -17,12 +17,7 @@ user-invocable: true
 into a decision. It keeps debriefs from drifting into blame or rambling: separate *what happened*
 from *what it means* from *what we do next*, and each stays clean.
 
-```
-   WHAT            →     SO WHAT           →     NOW WHAT
-   the fact              the impact              the action
-   (observe)            (interpret)             (decide)
-   neutral, specific     why it matters          concrete next step
-```
+**What** (fact: observe) → **So What** (impact: interpret) → **Now What** (action: decide)
 
 ## The Three Moves
 
@@ -41,10 +36,8 @@ from *what it means* from *what we do next*, and each stays clean.
 **Use it for:** post-mortems and incident reviews, sprint retros, project debriefs, status updates,
 research/experiment readouts, performance conversations, "lessons learned" write-ups.
 
-**Reach for something else when:** you're pitching or selling (→ `storybrand`, `abt`), inspiring on
-vision (→ `golden-circle`), or presenting a decision to a board (→ `pyramid-principle`, which leads
-with the recommendation rather than building to it). This frame is for *reflection that produces
-action*.
+**Don't use it for:** pitching or selling, inspiring on vision, or presenting a decision to a board,
+where the recommendation should come first. This frame is for *reflection that produces action*.
 
 ## How to build it
 
@@ -80,10 +73,3 @@ Facts everyone accepts, an impact that's quantified, and actions with owners —
   "Now What".
 - **Vague "Now What".** "We should improve testing" isn't an action. Name who, what, and by when.
 - **Blame instead of system.** Good debriefs fix the system, not the person. Keep "What" neutral.
-
-## Compose
-
-- Have the `story-drafter` agent draft in this framework (the `storytelling` skill uses it for
-  parallel comparison).
-- Audit an existing draft with the `story-critic` agent, targeting `what-so-what-now-what`.
-- Not sure this is the right frame? Start from the `storytelling` skill and let it recommend.
