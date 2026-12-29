@@ -43,15 +43,16 @@ claude plugin install agent-skills@javydekoning
 The first line is needed because the plugin depends on `obsidian@obsidian-skills`.
 The plugin adds the `things` MCP server, so it needs Things for Mac 3.26 or later.
 
-- `.claude-plugin/marketplace.json` and `plugin.json` describe the plugin. Bump
-  `version` in `plugin.json` for users to get an update.
-- `mcp.json` lists the plugin's MCP servers. Claude Code reads `.mcp.json`, which
-  is a symlink to it.
+- `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` describe the
+  plugin. For users to get an update, bump `version` in both
+  `.claude-plugin/plugin.json` and the root `plugin.json`.
+- `mcp.json` lists the plugin's MCP servers. `.claude-plugin/plugin.json` points
+  Claude Code to it.
 
 ## Kiro power
 
 The same skills and MCP server install as a Kiro power, through the root
-`plugin.json` (a symlink to `.claude-plugin/plugin.json`):
+`plugin.json`:
 
 ```sh
 git clone https://github.com/javydekoning/agent-skills
@@ -68,7 +69,8 @@ npx skills add javydekoning/agent-skills --global --agent '*'
 
 ## CI
 
-- `lint.yml` runs `scripts/lint.sh`.
+- `lint.yml` runs `scripts/lint.sh`, which also checks that both `plugin.json`
+  files have the same `version`.
 - `mega-linter.yml` runs [MegaLinter](https://megalinter.io) for YAML, JSON,
   Markdown and Bash (settings in `.megalinter/`). On pull requests from this repository it commits the
   auto-fixes to the branch; on pushes it only reports.

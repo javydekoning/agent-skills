@@ -17,10 +17,6 @@ ENABLE_LINTERS:
   - YAML_PRETTIER
   - YAML_YAMLLINT
 
-# The root plugin.json and .mcp.json are symlinks, which Prettier refuses. Their
-# targets are linted.
-JSON_PRETTIER_FILTER_REGEX_EXCLUDE: "^(plugin|\\.mcp)\\.json$"
-
 MARKDOWN_MARKDOWNLINT_DISABLE_ERRORS: false
 
 SARIF_REPORTER: true

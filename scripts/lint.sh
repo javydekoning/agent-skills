@@ -6,6 +6,7 @@
 #   - every bots/<dir>/bot.yaml has name, slug and purpose, and every skill
 #     and tool it lists exists
 #   - mcp/servers.yaml is a well-formed catalog
+#   - plugin.json and .claude-plugin/plugin.json have the same version
 #   - Orca runtime files (MEMORY.md, bot.json, ...) are not in the repo
 #   - a basic secret scan: API-key-looking strings, and token/password/secret
 #     keys with literal values. Add `lint:allow-secret` to a line to accept
@@ -284,6 +285,18 @@ for d in bots/*/; do
   fi
 done
 [ "$bot_count" -gt 0 ] || warn "no bots under bots/"
+
+# --- plugin manifests ---------------------------------------------------------
+
+# Claude Code reads .claude-plugin/plugin.json and Kiro reads plugin.json.
+manifest_version() { yq -r '.version | select(tag == "!!str")' "$1" 2>/dev/null; }
+kiro_version="$(manifest_version plugin.json)"
+claude_version="$(manifest_version .claude-plugin/plugin.json)"
+if [ -z "$kiro_version" ] || [ -z "$claude_version" ]; then
+  err "plugin.json and .claude-plugin/plugin.json: both need a 'version' string"
+elif [ "$kiro_version" != "$claude_version" ]; then
+  err "version differs: plugin.json has $kiro_version, .claude-plugin/plugin.json has $claude_version"
+fi
 
 # --- other YAML ---------------------------------------------------------------
 

@@ -9,12 +9,9 @@
   },
   "customManagers": [
     {
-      "description": "Agent Plugins schema version in plugin.json and mcp.json. The root plugin.json and .mcp.json are symlinks, so they aren't listed.",
+      "description": "Agent Plugins schema version in plugin.json and mcp.json.",
       "customType": "regex",
-      "managerFilePatterns": [
-        "/^\\.claude-plugin/plugin\\.json$/",
-        "/^mcp\\.json$/"
-      ],
+      "managerFilePatterns": ["/^plugin\\.json$/", "/^mcp\\.json$/"],
       "matchStrings": [
         "agent-plugins\\.org/schemas/(?<currentValue>\\d+\\.\\d+\\.\\d+)/"
       ],
