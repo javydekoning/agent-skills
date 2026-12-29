@@ -150,8 +150,8 @@ example under `references/`, and `<name>-profile-setup` creates it when it's mis
 | `.env*`                  | Secrets. Only env var names belong in this repo.                                                        |
 
 `.gitignore` lists these, and `lint.sh` fails if one of them is in the repo
-anyway. The patterns match at any depth, so a repo-root `AGENTS.md` or
-`CLAUDE.md` is ignored too; add `!/AGENTS.md` to `.gitignore` if you want one.
+anyway. The patterns match at any depth. The one exception is the repo-root
+`AGENTS.md`, which holds this repo's own instructions for agents.
 
 ## lint.sh
 

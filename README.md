@@ -25,6 +25,7 @@ My personal [Agent Skills](https://agentskills.io) and [Orca](bots/README.md) bo
 | [`things-profile`](skills/things-profile/SKILL.md)                   | Reads your personal settings for the two skills above          |
 | [`things-profile-setup`](skills/things-profile-setup/SKILL.md)       | Creates those settings                                         |
 | [`tweakers-sell-item`](skills/tweakers-sell-item/SKILL.md)           | Places a Tweakers Vraag & Aanbod ad for an item you sell       |
+| [`what-so-what-now-what`](skills/what-so-what-now-what/SKILL.md)     | Structures a message as fact, impact and action                |
 
 Personal settings stay out of git, in `~/.config/ai-skills/things.yaml`. The skills
 offer to create it, or copy the
@@ -44,8 +45,7 @@ The first line is needed because the plugin depends on `obsidian@obsidian-skills
 The plugin adds the `things` MCP server, so it needs Things for Mac 3.26 or later.
 
 - `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` describe the
-  plugin. For users to get an update, bump `version` in both
-  `.claude-plugin/plugin.json` and the root `plugin.json`.
+  plugin. [`AGENTS.md`](AGENTS.md) says when and where to bump `version`.
 - `mcp.json` lists the plugin's MCP servers. `.claude-plugin/plugin.json` points
   Claude Code to it.
 

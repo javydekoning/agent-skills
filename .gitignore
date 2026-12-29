@@ -1,11 +1,12 @@
 # Orca writes and owns these inside each bot's home (~/.orca/bots/<slug>/).
 # They are live state, not config, so they never belong in this repo.
-# The patterns match at any depth, so a repo-root AGENTS.md or CLAUDE.md is
-# ignored too. Add an exception such as `!/AGENTS.md` if you want one.
+# The patterns match at any depth. The repo-root AGENTS.md is the exception:
+# it holds this repo's instructions for agents.
 MEMORY.md
 memory/
 bot.json
 AGENTS.md
+!/AGENTS.md
 CLAUDE.md
 
 # Runtime state (oh-my-claudecode and similar agent tooling).

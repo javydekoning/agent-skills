@@ -7,7 +7,8 @@
 #     and tool it lists exists
 #   - mcp/servers.yaml is a well-formed catalog
 #   - plugin.json and .claude-plugin/plugin.json have the same version
-#   - Orca runtime files (MEMORY.md, bot.json, ...) are not in the repo
+#   - Orca runtime files (MEMORY.md, bot.json, ...) are not in the repo; the
+#     root AGENTS.md is this repo's own and is allowed
 #   - a basic secret scan: API-key-looking strings, and token/password/secret
 #     keys with literal values. Add `lint:allow-secret` to a line to accept
 #     a false positive.
@@ -335,6 +336,7 @@ while IFS= read -r -d '' f; do
 
   if [ "$in_git" = 1 ]; then
     case "/$f" in
+      /AGENTS.md) ;; # this repo's own instructions for agents
       */MEMORY.md | */bot.json | */AGENTS.md | */CLAUDE.md | */memory/* | */.omc/*)
         err "$f: Orca runtime file; it must stay out of git (see .gitignore)"
         ;;
